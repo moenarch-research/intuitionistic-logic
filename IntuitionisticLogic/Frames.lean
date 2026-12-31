@@ -94,6 +94,7 @@ def notBelow (w : W) : UpperSet W where
   carrier := {v | ¬ v ≤ w}
   upper' _ _ h hv h' := hv (h.trans h')
 
+/-- A world belongs to `notBelow w` if and only if it is not earlier than or equal to `w`. -/
 theorem mem_notBelow {w v : W} : v ∈ notBelow w ↔ ¬ v ≤ w := Iff.rfl
 
 /-! ### Excluded middle and Peirce's law -/
@@ -101,12 +102,14 @@ theorem mem_notBelow {w v : W} : v ∈ notBelow w ↔ ¬ v ≤ w := Iff.rfl
 /-- Peirce's formula. -/
 def peirce (φ ψ : Formula Atom) : Formula Atom := ((φ ⇒ ψ) ⇒ φ) ⇒ φ
 
+/-- On classical preorders excluded middle is valid for every formula. -/
 theorem IsClassical.valid_excludedMiddle (h : IsClassical W) (φ : Formula Atom) :
     Valid W (φ ⋎ ∼φ) := fun M w => by
   by_cases hφ : M.Forces w φ
   · exact .inl hφ
   · exact .inr fun v hv hv' => hφ (hv'.mono (h w v hv))
 
+/-- On classical preorders Peirce’s formula is valid for all formulas. -/
 theorem IsClassical.valid_peirce (h : IsClassical W) (φ ψ : Formula Atom) :
     Valid W (peirce φ ψ) := fun M w v _ hv => by
   by_contra hφ
@@ -140,6 +143,7 @@ theorem valid_peirce_iff {a b : Atom} (hab : a ≠ b) :
 /-- Weak excluded middle. -/
 def weakEM (φ : Formula Atom) : Formula Atom := ∼φ ⋎ ∼∼φ
 
+/-- On convergent preorders weak excluded middle is valid for every formula. -/
 theorem IsConvergent.valid_weakEM (h : IsConvergent W) (φ : Formula Atom) :
     Valid W (weakEM φ) := fun M w => by
   by_cases hφ : M.Forces w (∼φ)
@@ -163,6 +167,7 @@ theorem valid_weakEM_iff (a : Atom) : Valid W (weakEM (atom a)) ↔ IsConvergent
 /-- Dummett's formula. -/
 def dummett (φ ψ : Formula Atom) : Formula Atom := (φ ⇒ ψ) ⋎ (ψ ⇒ φ)
 
+/-- On connected preorders Dummett’s formula is valid for all formulas. -/
 theorem IsConnected.valid_dummett (h : IsConnected W) (φ ψ : Formula Atom) :
     Valid W (dummett φ ψ) := fun M w => by
   by_contra hc
@@ -189,6 +194,8 @@ theorem valid_dummett_iff {a b : Atom} (hab : a ≠ b) :
 def kreiselPutnam (φ ψ χ : Formula Atom) : Formula Atom :=
   kreiselPutnamPremise φ ψ χ ⇒ kreiselPutnamConclusion φ ψ χ
 
+/-- On preorders with the Kreisel–Putnam condition the Kreisel–Putnam formula is valid for all
+formulas. -/
 theorem IsKreiselPutnam.valid (h : IsKreiselPutnam W) (φ ψ χ : Formula Atom) :
     Valid W (kreiselPutnam φ ψ χ) := fun M x w _ hw => by
   by_contra hc

@@ -72,11 +72,11 @@ example : Admissible (kreiselPutnamPremise p q r) (kreiselPutnamConclusion p q r
 /-! ### S4 -/
 
 example : (p ⇒ q).toModal =
-    .box (.imp (.box (.atom 0)) (.box (.atom 1)) : ModalFormula (Fin 3)) := rfl
+    .box (.imp (.box (.atom 0)) (.box (.atom 1)) : ModalLogic.Formula (Fin 3)) := rfl
 
 /-- The translation of excluded middle is `□p ∨ □¬□p`, which is not a theorem of S4. -/
-example : ¬ S4 (.disj (.box (.atom 0)) (.box (.imp (.box (.atom 0)) .falsum)) :
-    ModalFormula (Fin 3)) :=
+example : ¬ ModalLogic.System.S4.Proves
+    (.disj (.box (.atom 0)) (.box (.neg (.box (.atom 0)))) : ModalLogic.Formula (Fin 3)) :=
   mt (S4_toModal_iff (φ := p ⋎ ∼p)).mp (by decide +kernel)
 
 end IntuitionisticLogicTest.Examples

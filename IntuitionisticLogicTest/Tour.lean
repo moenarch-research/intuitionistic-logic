@@ -25,6 +25,7 @@ middle**. For a question that nobody has answered, we have neither a proof nor a
 namespace IntuitionisticLogicTest.Tour
 
 open IntuitionisticLogic Formula
+open ModalLogic.System (S4)
 
 /-- The two basic claims: the key is in the drawer, the key is in the coat. -/
 inductive Place
@@ -233,13 +234,14 @@ example : (A ⇒ B).toModal =
 The rules for `□` are those of the logic S4: what is provable is true, what is provable is provably
 provable, and `□` can be distributed over “if … then”. Gödel saw that the translation of every
 intuitionistic theorem is a theorem of S4, and conjectured the converse. McKinsey and Tarski proved
-it in 1948. There are several variants of the translation, and they come to the same in S4.
+it in 1948. There are several variants of the translation, and they come to the same in S4. The
+system S4 with its completeness theorem comes from the library `ModalLogic`.
 -/
 
-example {φ : Formula Place} : S4 φ.toModal ↔ ∅ ⊢ᵢ φ := S4_toModal_iff
+example {φ : Formula Place} : S4.Proves φ.toModal ↔ ∅ ⊢ᵢ φ := S4_toModal_iff
 
 /-- So excluded middle becomes “A is provable, or it is provable that A is not provable”. This is
 not a theorem of S4. -/
-example : ¬ S4 (A ⋎ ∼A).toModal := mt S4_toModal_iff.mp (by decide +kernel)
+example : ¬ S4.Proves (A ⋎ ∼A).toModal := mt S4_toModal_iff.mp (by decide +kernel)
 
 end IntuitionisticLogicTest.Tour

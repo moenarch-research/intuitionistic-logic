@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/moenarch-research/intuitionistic-logic/actions/workflows/ci.yml/badge.svg)](https://github.com/moenarch-research/intuitionistic-logic/actions/workflows/ci.yml)
 
-Intuitionistic propositional logic: natural deduction, Kripke models, Heyting algebras and a decision procedure, in Lean 4 on top of Mathlib.
+Intuitionistic propositional logic: natural deduction, Kripke models, Heyting algebras and a decision procedure, in Lean 4 on top of Mathlib and [modal-logic](https://github.com/moenarch-research/modal-logic).
 
 **[Tour with examples](https://moenarch-research.github.io/intuitionistic-logic/)** · [all definitions and theorems](https://moenarch-research.github.io/intuitionistic-logic/reference/)
 
@@ -18,8 +18,9 @@ Intuitionistic propositional logic: natural deduction, Kripke models, Heyting al
 | [`IntuitionisticLogic.Classical`](IntuitionisticLogic/Classical.lean) | Glivenko’s theorem, the negative translation of Gödel and Gentzen, completeness of classical logic |
 | [`IntuitionisticLogic.Disjunction`](IntuitionisticLogic/Disjunction.lean) | the disjunction property, also for Harrop premises; a rule that is admissible and not derivable |
 | [`IntuitionisticLogic.Frames`](IntuitionisticLogic/Frames.lean) | frame correspondence for five principles, completeness of the intermediate logics KC and LC |
-| [`IntuitionisticLogic.Maximal`](IntuitionisticLogic/Maximal.lean) | maximal consistent sets, used for S4 |
-| [`IntuitionisticLogic.S4`](IntuitionisticLogic/S4.lean) | the Gödel–McKinsey–Tarski translation into S4, with completeness of S4 |
+| [`IntuitionisticLogic.S4`](IntuitionisticLogic/S4.lean) | the Gödel–McKinsey–Tarski translation into S4 preserves and reflects derivability, also from premises |
+
+The modal formulas, the system S4 and its completeness are those of `ModalLogic`. Only `IntuitionisticLogic.S4` uses them.
 
 For example:
 
@@ -35,10 +36,10 @@ Add this to `lakefile.toml`:
 [[require]]
 name = "IntuitionisticLogic"
 git = "https://github.com/moenarch-research/intuitionistic-logic"
-rev = "v0.1.0"
+rev = "v0.2.0"
 ```
 
-Then `import IntuitionisticLogic`, or a single module. Version 0.1.0 is built with Lean 4.37.1 and Mathlib v4.37.1. Names may still change before 1.0.
+Then `import IntuitionisticLogic`, or a single module. Version 0.2.0 is built with Lean 4.37.1 and Mathlib v4.37.1. Names may still change before 1.0.
 
 ## Scope
 

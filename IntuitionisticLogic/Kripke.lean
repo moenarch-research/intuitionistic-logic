@@ -188,10 +188,12 @@ theorem le_def {S T : PrimeTheory Atom} : S ≤ T ↔ S.carrier ⊆ T.carrier :=
 
 variable {T : PrimeTheory Atom} {φ ψ : Formula Atom}
 
+/-- A prime theory contains a conjunction if and only if it contains both parts. -/
 theorem conj_mem_iff : φ ⋏ ψ ∈ T.carrier ↔ φ ∈ T.carrier ∧ ψ ∈ T.carrier :=
   ⟨fun h => ⟨T.closed (.conjLeft (.hyp h)), T.closed (.conjRight (.hyp h))⟩,
     fun h => T.closed (.conjIntro (.hyp h.1) (.hyp h.2))⟩
 
+/-- A prime theory contains a disjunction if and only if it contains one of the parts. -/
 theorem disj_mem_iff : φ ⋎ ψ ∈ T.carrier ↔ φ ∈ T.carrier ∨ ψ ∈ T.carrier :=
   ⟨T.prime, fun h => h.elim (fun h => T.closed (.disjLeft (.hyp h)))
     fun h => T.closed (.disjRight (.hyp h))⟩

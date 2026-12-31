@@ -1,0 +1,26 @@
+name = "IntuitionisticLogic"
+version = "0.1.0"
+description = "Intuitionistic propositional logic: natural deduction, Kripke and Heyting semantics, completeness and a decision procedure"
+keywords = ["logic", "intuitionistic logic", "Kripke semantics", "Heyting algebras"]
+homepage = "https://moenarch-research.github.io/intuitionistic-logic/"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["IntuitionisticLogic"]
+testDriver = "IntuitionisticLogicTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "IntuitionisticLogic"
+
+[[lean_lib]]
+name = "IntuitionisticLogicTest"
+globs = ["IntuitionisticLogicTest.+"]

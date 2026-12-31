@@ -3,6 +3,18 @@
  "packagesDir": ".lake/packages",
  "packages": [
   {
+   "url": "https://github.com/moenarch-research/modal-logic",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "4f40184fd0023550ad53b494661eb00b2b4079d3",
+   "name": "ModalLogic",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.2.0",
+   "inherited": false,
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/leanprover-community/mathlib4",
    "type": "git",
    "subDir": null,
@@ -11,7 +23,7 @@
    "name": "mathlib",
    "manifestFile": "lake-manifest.json",
    "inputRev": "v4.37.1",
-   "inherited": false,
+   "inherited": true,
    "configFile": "lakefile.lean"
   },
   {

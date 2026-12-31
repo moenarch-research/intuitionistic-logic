@@ -13,5 +13,4 @@ public import IntuitionisticLogic.Formula
 public import IntuitionisticLogic.Frames
 public import IntuitionisticLogic.Heyting
 public import IntuitionisticLogic.Kripke
-public import IntuitionisticLogic.Maximal
 public import IntuitionisticLogic.S4

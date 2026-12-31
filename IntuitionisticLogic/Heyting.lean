@@ -114,8 +114,11 @@ instance : LE (Lindenbaum Γ) :=
   ⟨Quotient.lift₂ (fun φ ψ => Γ ⊢ᵢ φ ⇒ ψ) fun _ _ _ _ h₁ h₂ =>
     propext ⟨fun h => (h₁.2.trans h).trans h₂.1, fun h => (h₁.1.trans h).trans h₂.2⟩⟩
 
+/-- One class is below another if and only if the implication is derivable from `Γ`. -/
 theorem mk_le_mk {φ ψ : Formula Atom} : mk Γ φ ≤ mk Γ ψ ↔ Γ ⊢ᵢ φ ⇒ ψ := Iff.rfl
 
+/-- One class is below another if and only if the second formula is derivable from `Γ` and the
+first. -/
 theorem mk_le_mk' {φ ψ : Formula Atom} : mk Γ φ ≤ mk Γ ψ ↔ insert φ Γ ⊢ᵢ ψ :=
   Derives.insert_iff.symm
 

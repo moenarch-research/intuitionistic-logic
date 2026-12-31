@@ -1,5 +1,5 @@
 name = "IntuitionisticLogic"
-version = "0.1.0"
+version = "0.2.0"
 description = "Intuitionistic propositional logic: natural deduction, Kripke and Heyting semantics, completeness and a decision procedure"
 keywords = ["logic", "intuitionistic logic", "Kripke semantics", "Heyting algebras"]
 homepage = "https://moenarch-research.github.io/intuitionistic-logic/"
@@ -14,9 +14,9 @@ autoImplicit = false
 relaxedAutoImplicit = false
 
 [[require]]
-name = "mathlib"
-scope = "leanprover-community"
-rev = "v4.37.1"
+name = "ModalLogic"
+git = "https://github.com/moenarch-research/modal-logic"
+rev = "v0.2.0"
 
 [[lean_lib]]
 name = "IntuitionisticLogic"
